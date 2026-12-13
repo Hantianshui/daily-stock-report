@@ -81,6 +81,7 @@ canvas{display:block;height:clamp(365px,51vh,540px);width:100%;touch-action:pan-
 @media(max-width:700px){main{padding:19px 10px}header{align-items:flex-start;margin:0 3px 14px;flex-wrap:wrap;gap:5px}.stamp{font-size:14px;text-align:left}.stamp small{display:inline;margin-left:10px}
 h1{font-size:22px}.mark{width:38px;height:38px}.controls{padding:12px 10px 10px}input{width:130px;font-size:14px}.note{display:block;margin:0}.mini{width:122px}.panel,details{border-radius:11px}td,th{padding:9px 10px}td:first-child,th:first-child{padding-left:12px}.content{padding:13px}.stats{gap:7px 13px}.stats b{font-size:14px}.title h2{font-size:17px}.legend{font-size:11px;gap:4px 10px}#cursor{min-height:44px;font-size:12px}.scroll{max-height:64vh}dialog{width:99vw;max-width:99vw}}
 
+
 @media(max-width:700px){
   .controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px}
   .controls>div{display:contents}
@@ -357,6 +358,7 @@ canvas.onkeydown=e=>{
   cursor=Math.max(0,Math.min(bars.length-1,cursor+(e.key==='ArrowRight'?1:-1)));draw();
 };
 window.addEventListener('resize',()=>{if(dialog.open){cursor=-1;draw()}});
+
 if(versions.length)selectMode(versions.find(v=>v.key==='balanced') || versions[0]);else render();
 </script>
 </html>
