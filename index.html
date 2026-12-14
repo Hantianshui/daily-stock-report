@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Ncpg0rBFINIt5FtMcLBpc7eXniqHe0KCzZ3yospEQI0='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-DUbvTYkG/pNHVJ/XtAdussRQWO2DbgcefNX+aqI2XRM='; base-uri 'none'; form-action 'none'">
 <title>2026-12-11 · 主板选股 · 今日重点</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#183543;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
@@ -361,18 +361,7 @@ function tabs(){
  return [
    ['current','本策略候选',current,mode],
    ['candidates','全部候选（去重）',[...unique.values()],'mixed'],
-   ['all','各策略入选汇总',combined,'mixed'],
-   ...board.map(k=>[k,'主板 · '+names[k],boardLists[k],k]),
-   ['layer70',names.layer70+'入选',layerRows,'layer70'],
-   ['rh','黑线全部（形态排名）',similar,'shape'],
-   ['ev','黑线 · 量峰提前',ahead,'early'],
-   ['rv','黑线 · 形态前 20%',review,'second'],
-   ['ranked','黑线 · 量价排序',ordered,'new'],
-   ['mild','黑线 · 温和回踩',sources.old,'old'],
-   ['pool','黑线 · 原始池',d.pool,'old'],
-   ['fresh','黑线 · 量价齐升',ordered.filter(r=>r.fresh),'new'],
-   ['extra','黑线 · 浅回踩补充',similar.filter(r=>r.newrank==null),'shape'],
-   ['confirm','放量确认',d.confirm,'confirm']
+   ['all','各策略入选汇总',combined,'mixed']
  ];
 }
 
@@ -398,8 +387,7 @@ function reset(){
   <p id="summary" class="note" aria-live="polite"></p>
   <p id="note" class="note" hidden></p>
   <div id="grid" class="scroll"></div>`;
- const groupOptions=(label,from,to)=>'<optgroup label="'+label+'">'+pickerGroups.slice(from,to).map(([k,t,list])=>'<option value="'+k+'">'+t+' · '+list.length+' 只</option>').join('')+'</optgroup>';
- $('scope').innerHTML=groupOptions('常用范围',0,3)+groupOptions('主板规则对照',3,7)+groupOptions('黑线形态明细',7);
+ $('scope').replaceChildren(...pickerGroups.map(([id,label,list])=>new Option(label+' · '+list.length+' 只',id)));
  $('scope').onchange=()=>{
    const group=pickerGroups.find(g=>g[0]===$('scope').value);
    const stages=[...new Set(group[2].map(r=>r.stage))];
@@ -484,7 +472,7 @@ function draw(){
    (!state||statusOf(r.code)===state)&&(!stage||r.stage===stage)&&
    (!Number.isFinite(price)||pickerClose(r)<=price)&&(!shrink||pickerRatio(r)<=.5))
    .sort((a,b)=>order(a)-order(b));
- const hint=id==='current'?'这是排名和市场判断前的候选，只有绿色“策略推荐”才入选。':id==='all'?'汇总各组入选股，同一股票只列一次。':id==='candidates'?'合并本页收录的候选和放量确认，按代码去重。':'切换范围只改变下表，状态仍按「'+names[mode]+'」判断。';
+ const hint=id==='current'?'这是排名和市场判断前的候选，只有绿色“策略推荐”才入选。':id==='all'?'汇总各组入选股，同一股票只列一次。':'合并本页收录的候选和放量确认，按代码去重。';
  $('summary').textContent='显示 '+rows.length+' / '+list.length+' 只。'+hint+'点名称看图，手动筛选不改变推荐。';
  $('note').hidden=!more;
  const boardNote='主板均量比对照前段上涨日均量。',blackNote='黑线均量比对照截至 J 峰的 5 日均量。';
