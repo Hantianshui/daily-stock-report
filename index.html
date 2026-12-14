@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-krwlAqT7rx5kE/SIdJjNI/xx/+Jy2c3YhsiCa/azB5w='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-fqAguM3o/63V8X6JhZqV15h/b4AXOt7s9sqeWC6jgEQ='; base-uri 'none'; form-action 'none'">
 <title>2026-12-14 · 每日选股 · 好友版</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#173849;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}header{border-bottom:1px solid #dce7e8;background:white}main,.wrap{width:min(1190px,94%);margin:auto}
@@ -37,12 +37,12 @@ select{cursor:pointer}#classicFilters{margin-top:11px}#classicFilters input{widt
 <main><div id="warning"></div>
 <nav id="compareTabs" aria-label="切换选股策略">
 <div class="switch">
-<button id="versionNew" aria-pressed="true"><span class="role">默认策略</span><b>先过滤启动涨幅 ≥ 10% 再排名</b><span id="newName"></span></button>
-<button id="versionOld" aria-pressed="false"><span class="role">重点对照</span><b>先排名再验启动涨幅 10%</b><span id="oldName"></span></button>
-<button id="versionLayer" data-mode="layer70" aria-pressed="false" hidden><span class="role">独立观察</span><b>分层补选 70%</b><span id="layerName"></span></button>
+<button id="versionNew" aria-pressed="true"><span class="role">默认 · 启动达 10% 再排名</span><b>强势回调</b><span id="newName"></span></button>
+<button id="versionOld" aria-pressed="false"><span class="role">原策略 · 第一名不达标就留空</span><b>只看第一</b><span id="oldName"></span></button>
+<button id="versionLayer" data-mode="layer70" aria-pressed="false" hidden><span class="role">独立观察 · 电脑和手机都选中优先</span><b>双选优先</b><span id="layerName"></span></button>
 </div>
 <details id="moreStrategies" hidden><summary>更多策略<span id="moreState" class="sub">2 组</span></summary>
-<div class="extraSwitch"><button data-mode="shape" aria-pressed="false">形态优先 <span id="shapeCount"></span></button><button data-mode="old" aria-pressed="false">温和回踩 <span id="oldCount"></span></button></div>
+<div class="extraSwitch"><button data-mode="shape" aria-pressed="false">涨后回踩 <span id="shapeCount"></span></button><button data-mode="old" aria-pressed="false">温和回踩 <span id="oldCount"></span></button></div>
 </details></nav>
 <section class="hero" aria-live="polite"><div class="title" id="strategy"></div><div class="resultLine"><h1 id="result"></h1><span id="source" hidden></span></div><p id="status"></p><p id="defaultInfo" hidden></p><div class="metrics" id="metrics"></div></section>
 <div class="row heading"><h2 id="head"></h2><span class="sub" id="cap">每天最多正式入选 1 只，其他仅供观察</span></div>
@@ -57,8 +57,8 @@ select{cursor:pointer}#classicFilters{margin-top:11px}#classicFilters input{widt
 <p><b>先看页首的正式入选。</b>默认和原策略每天各最多 1 只。其余卡片和筛选明细用于对照形态，不计入正式名单。点击股票名或“查看 K 线与评分”，可逐日查看量价和指标。</p>
 <p><b>原策略也入选</b> 表示两版当天正式选中同一只股票。<b>新策略新增</b> 表示只有新版正式选中，即使它原来在观察名单里也算新增。</p>
 <p>启动涨幅比较 J 峰日与往前 5 个交易日的收盘价，采用相同复权口径。10% 是这段时间的累计涨幅门槛，与当天涨跌幅无关。</p>
-<p>新版先保留启动涨幅达到 10% 的候选，再取排名第一的股票。原策略只检查原第一名，未达标就留空。主板站上 20 日线的比例低于 50% 时，两版都只展示观察名单。</p>
-<p class="sub">分层补选只作独立观察。展开“更多策略”可查看形态优先和温和回踩，各组名单互不合并。综合分位用于比较候选，不代表上涨概率。请核对收盘日期，筛选结果仅供复盘。</p></div></details>
+<p>「强势回调」先保留启动涨幅达到 10% 的候选，再取排名第一的股票。「只看第一」只检查原第一名，未达标就留空。主板站上 20 日线的比例低于 50% 时，两版都只展示观察名单。</p>
+<p class="sub">双选优先只作独立观察。展开“更多策略”可查看涨后回踩和温和回踩，各组名单互不合并。综合分位用于比较候选，不代表上涨概率。请核对收盘日期，筛选结果仅供复盘。</p></div></details>
 <footer>每日选股 · 好友版　　仅供形态观察，不构成投资建议。</footer>
 </main>
 <dialog id="chart"><div class="chart-head row"><h3 id="title"></h3><div class="chips"><span class="sub" id="progress"></span><button id="prev">上一只</button><button class="solid" id="next">下一只</button><button id="close">关闭</button></div><div id="dayStats"></div></div><div id="explain"><p id="why"></p><p id="subscores"></p></div><div id="plot"></div></dialog>
@@ -208,8 +208,8 @@ function chartScores(r){return '形态分 '+num(r.form,1)+'　交易分 '+num(r.
 
 // 历史对照直接采用同一天各策略的正式名单。前端仅改变展示顺序和明细范围。
 const compareRules={
- layer70:['分层补选 70%','优先选电脑和手机条件都通过的股票。没有交集时，主板站上 20 日线的比例达到 70% 才从电脑重点中补选。','先比较放量与回调的节奏，再参考形态排名和近三日成交额。最多 3 只，有交集时不再补足。'],
- shape:['形态优先','找前期涨过、最近降温、回到均线附近的股票。','包含常规回踩和较浅的回踩。综合比较前期涨势、回落、启动量能和近期降温。'],
+ layer70:['双选优先','优先选电脑和手机条件都通过的股票。没有交集时，主板站上 20 日线的比例达到 70% 才从电脑重点中补选。','先比较放量与回调的节奏，再参考形态排名和近三日成交额。最多 3 只，有交集时不再补足。'],
+ shape:['涨后回踩','找前期涨过、最近降温、回到均线附近的股票。','包含常规回踩和较浅的回踩。综合比较前期涨势、回落、启动量能和近期降温。'],
  old:['温和回踩','看前期涨幅不足 10%、随后回到均线附近的股票。','用 J 峰日收盘价与截至该日近 11 日的最低收盘价比较，再按回踩形态分排序。与默认策略的五日启动涨幅口径不同。'],
 };
 let comparison='',classicPool=[],classicGroups={},rankHeader;
@@ -355,7 +355,7 @@ function choose(next){
  $('versionNew').setAttribute('aria-pressed',String(isNew));
  $('versionOld').setAttribute('aria-pressed',String(!isNew));
  const first=picks[0],why=isNew?d.reasons:d.originalReasons;
- $('strategy').textContent=isNew?'默认策略 · 先过滤启动涨幅 ≥ 10%，再排名':'原策略 · 先排名，再检查第一名启动涨幅';
+ $('strategy').textContent=isNew?'强势回调 · 启动涨幅达到 10% 再排名':'只看第一 · 原第一名启动涨幅不足 10% 就留空';
  $('result').textContent=chosen?'正式入选　'+first.name+'　'+first.code:'今日无正式入选';
  $('source').hidden=!chosen;$('source').textContent=chosen?d.source:'';
  $('source').className=d.original?'same':'extra';
